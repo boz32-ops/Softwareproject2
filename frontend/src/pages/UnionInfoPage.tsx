@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, CheckCircle2, Home, Info } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { UNION_SECTIONS, UnionSectionId } from '../data/unionData';
 import { getUnionSectionIcon } from '../components/union/BozraUnionOverview';
+import { ServiceDirectorySection } from '../components/union/ServiceDirectorySection';
 import { Button } from '../components/ui/Button';
 import { api } from '../services/api';
 import { Report } from '../types';
@@ -14,14 +15,22 @@ export const UnionInfoPage: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
 
   const initialTab = searchParams.get('tab') as UnionSectionId | null;
-  const [selectedTab, setSelectedTab] = useState<UnionSectionId | 'all'>(
-    initialTab && UNION_SECTIONS.some((s) => s.id === initialTab) ? initialTab : 'all'
+  const initialSection = searchParams.get('section');
+  const [selectedTab, setSelectedTab] = useState<UnionSectionId | 'all' | 'services'>(
+    initialSection === 'services'
+      ? 'services'
+      : initialTab && UNION_SECTIONS.some((s) => s.id === initialTab)
+      ? initialTab
+      : 'all'
   );
   const [photoReports, setPhotoReports] = useState<Report[]>([]);
 
   useEffect(() => {
+    const sectionParam = searchParams.get('section');
     const tabParam = searchParams.get('tab') as UnionSectionId | null;
-    if (tabParam && UNION_SECTIONS.some((s) => s.id === tabParam)) {
+    if (sectionParam === 'services') {
+      setSelectedTab('services');
+    } else if (tabParam && UNION_SECTIONS.some((s) => s.id === tabParam)) {
       setSelectedTab(tabParam);
     }
   }, [searchParams]);
@@ -43,17 +52,21 @@ export const UnionInfoPage: React.FC = () => {
     fetchPhotoReports();
   }, []);
 
-  const handleTabChange = (tab: UnionSectionId | 'all') => {
+  const handleTabChange = (tab: UnionSectionId | 'all' | 'services') => {
     setSelectedTab(tab);
     if (tab === 'all') {
       setSearchParams({});
+    } else if (tab === 'services') {
+      setSearchParams({ section: 'services' });
     } else {
       setSearchParams({ tab });
     }
   };
 
   const visibleSections =
-    selectedTab === 'all'
+    selectedTab === 'services'
+      ? []
+      : selectedTab === 'all'
       ? UNION_SECTIONS
       : UNION_SECTIONS.filter((s) => s.id === selectedTab);
 
@@ -114,6 +127,18 @@ export const UnionInfoPage: React.FC = () => {
           }`}
         >
           {isBn ? 'সব বিভাগ (৭টি)' : 'All Sections (7)'}
+        </button>
+
+        <button
+          type="button"
+          onClick={() => handleTabChange('services')}
+          className={`px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
+            selectedTab === 'services'
+              ? 'bg-emerald-600 text-white shadow-sm'
+              : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-100'
+          }`}
+        >
+          {isBn ? 'তথ্য ও সেবা (১৮টি)' : 'Info & Services (18)'}
         </button>
 
         {UNION_SECTIONS.map((section) => (
@@ -240,6 +265,10 @@ export const UnionInfoPage: React.FC = () => {
           </article>
         ))}
       </div>
+
+      {(selectedTab === 'all' || selectedTab === 'services') && (
+        <ServiceDirectorySection showHeader={true} />
+      )}
     </div>
   );
 };

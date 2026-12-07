@@ -4,7 +4,7 @@ import { IUser } from '../models/User';
 interface RecordAuditOptions {
   actor: IUser;
   action: string;
-  targetType: 'Report' | 'User' | 'Comment' | 'Department' | 'Advertisement' | 'System';
+  targetType: 'Report' | 'User' | 'Comment' | 'Department' | 'Advertisement' | 'LocalService' | 'System';
   targetId: string;
   details?: Record<string, any>;
   ipAddress?: string;

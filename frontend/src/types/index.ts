@@ -182,3 +182,15 @@ export interface AdvertisementItem {
   isDemo?: boolean;
   createdAt?: string;
 }
+
+export interface LocalServiceItem {
+  _id: string;
+  categoryId: string;
+  name: string;
+  contactPerson?: string;
+  phone?: string;
+  address: string;
+  description?: string;
+  status: 'pending' | 'approved' | 'rejected';
+  createdAt?: string;
+}

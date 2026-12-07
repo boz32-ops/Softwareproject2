@@ -6,7 +6,7 @@ export interface IAuditLog extends Document {
   actorName: string;
   actorRole: string;
   action: string;
-  targetType: 'Report' | 'User' | 'Comment' | 'Department' | 'Advertisement' | 'System';
+  targetType: 'Report' | 'User' | 'Comment' | 'Department' | 'Advertisement' | 'LocalService' | 'System';
   targetId: string;
   details: Record<string, any>;
   ipAddress?: string;
@@ -21,7 +21,7 @@ const auditLogSchema = new Schema<IAuditLog>(
     action: { type: String, required: true, index: true },
     targetType: {
       type: String,
-      enum: ['Report', 'User', 'Comment', 'Department', 'Advertisement', 'System'],
+      enum: ['Report', 'User', 'Comment', 'Department', 'Advertisement', 'LocalService', 'System'],
       required: true,
       index: true,
     },

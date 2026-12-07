@@ -13,6 +13,7 @@ import notificationRoutes from './routes/notificationRoutes';
 import adminRoutes from './routes/adminRoutes';
 import departmentRoutes from './routes/departmentRoutes';
 import adRoutes from './routes/adRoutes';
+import localServiceRoutes from './routes/localServiceRoutes';
 
 export function createApp() {
   const app = express();
@@ -61,6 +62,7 @@ export function createApp() {
   app.use('/api/admin', adminRoutes);
   app.use('/api/departments', departmentRoutes);
   app.use('/api/ads', adRoutes);
+  app.use('/api/services', localServiceRoutes);
 
   // 404 handler
   app.use((_req, res) => {

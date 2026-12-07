@@ -100,12 +100,11 @@ export const Navbar: React.FC = () => {
                 <span className="font-extrabold text-xl tracking-tight text-slate-900 group-hover:text-emerald-700 transition-colors">
                   {language === 'bn' ? 'আমার এলাকা' : 'Amar Elaka'}
                 </span>
-                <span className="text-[10px] font-bold uppercase tracking-wider bg-emerald-50 text-emerald-700 border border-emerald-200 px-1.5 py-0.5 rounded">
-                  Civic
-                </span>
               </div>
               <p className="text-[11px] text-slate-500 hidden sm:block">
-                {language === 'bn' ? 'নাগরিক সমস্যা নিরসন প্ল্যাটফর্ম' : 'Civic Issue Resolution'}
+                {language === 'bn'
+                  ? 'নাগরিক সমস্যা সমাধান এবং তথ্য ও সেবামূলক প্ল্যাটফর্ম'
+                  : 'Local Issue Resolution & Information Service Platform'}
               </p>
             </div>
           </Link>

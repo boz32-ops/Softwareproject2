@@ -2,14 +2,14 @@ import test, { describe, before, after } from 'node:test';
 import assert from 'node:assert';
 import http from 'http';
 
-let createApp: typeof import('../app').createApp;
-let connectDB: typeof import('../config/db').connectDB;
-let disconnectDB: typeof import('../config/db').disconnectDB;
-let User: typeof import('../models/User').User;
-let Report: typeof import('../models/Report').Report;
-let Vote: typeof import('../models/Vote').Vote;
-let AuditLog: typeof import('../models/AuditLog').AuditLog;
-let Notification: typeof import('../models/Notification').Notification;
+let createApp: typeof import('../app.js').createApp;
+let connectDB: typeof import('../config/db.js').connectDB;
+let disconnectDB: typeof import('../config/db.js').disconnectDB;
+let User: typeof import('../models/User.js').User;
+let Report: typeof import('../models/Report.js').Report;
+let Vote: typeof import('../models/Vote.js').Vote;
+let AuditLog: typeof import('../models/AuditLog.js').AuditLog;
+let Notification: typeof import('../models/Notification.js').Notification;
 
 let server: http.Server;
 let baseUrl: string;
@@ -26,13 +26,13 @@ before(async () => {
 
   const [appModule, dbModule, userModule, reportModule, voteModule, auditLogModule, notificationModule] =
     await Promise.all([
-      import('../app'),
-      import('../config/db'),
-      import('../models/User'),
-      import('../models/Report'),
-      import('../models/Vote'),
-      import('../models/AuditLog'),
-      import('../models/Notification'),
+      import('../app.js'),
+      import('../config/db.js'),
+      import('../models/User.js'),
+      import('../models/Report.js'),
+      import('../models/Vote.js'),
+      import('../models/AuditLog.js'),
+      import('../models/Notification.js'),
     ]);
 
   createApp = appModule.createApp;

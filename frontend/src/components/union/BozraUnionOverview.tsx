@@ -18,6 +18,7 @@ import { Report } from '../../types';
 import { UNION_SECTIONS, UnionSectionData, UnionSectionId } from '../../data/unionData';
 import { Modal } from '../ui/Modal';
 import { Button } from '../ui/Button';
+import { ServiceDirectorySection } from './ServiceDirectorySection';
 
 export function getUnionSectionIcon(id: UnionSectionId, className = 'w-6 h-6') {
   switch (id) {
@@ -62,7 +63,7 @@ export const BozraUnionOverview: React.FC<BozraUnionOverviewProps> = ({ reports 
   ).slice(0, 6);
 
   return (
-    <section className="space-y-5">
+    <section className="space-y-8">
       {/* Section Header */}
       <div className="flex items-center justify-between gap-4">
         <div className="flex items-center gap-2.5">
@@ -293,6 +294,9 @@ export const BozraUnionOverview: React.FC<BozraUnionOverviewProps> = ({ reports 
           </div>
         )}
       </Modal>
+
+      {/* Information & Services Directory (18 Categories) inside Bozra Union section */}
+      <ServiceDirectorySection />
     </section>
   );
 };

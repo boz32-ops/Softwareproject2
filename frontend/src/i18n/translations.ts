@@ -4,7 +4,7 @@ export const translations = {
   bn: {
     // App Header & Branding
     appTitle: 'আমার এলাকা',
-    appTagline: 'নাগরিক সমস্যা নিরসন ও সামাজিক রূপান্তর প্ল্যাটফর্ম',
+    appTagline: 'নাগরিক সমস্যা সমাধান এবং তথ্য ও সেবামূলক প্ল্যাটফর্ম',
     navHome: 'হোম',
     navExplore: 'সমস্যা মানচিত্র',
     navReport: 'সমস্যা জানান',
@@ -171,7 +171,7 @@ export const translations = {
   en: {
     // App Header & Branding
     appTitle: 'Amar Elaka',
-    appTagline: 'Civic Problem Reporting & Community Resolution Platform',
+    appTagline: 'Local Issue Resolution & Information Service Platform',
     navHome: 'Home',
     navExplore: 'Explore Map',
     navReport: 'Report Problem',
